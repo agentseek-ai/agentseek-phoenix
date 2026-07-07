@@ -1,6 +1,6 @@
 # AgentSeek Phoenix
 
-AgentSeek Phoenix is a SeekDB-backed Phoenix distribution for AgentSeek and
+AgentSeek Phoenix is a seekdb-backed Phoenix distribution for AgentSeek and
 local AI observability.
 
 It packages a Phoenix runtime configured to persist trace data through
