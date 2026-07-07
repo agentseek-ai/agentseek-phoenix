@@ -1,0 +1,4 @@
+.env
+.phoenix-data/
+.seekdb-data/
+.DS_Store

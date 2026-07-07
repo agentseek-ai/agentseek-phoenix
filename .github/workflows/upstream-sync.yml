@@ -1,0 +1,41 @@
+name: Upstream Sync Check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compare with Phoenix upstream
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          current="$(grep '^phoenix_upstream_ref=' UPSTREAM_VERSION | cut -d= -f2-)"
+          latest="$(gh release view -R Arize-ai/phoenix --json tagName -q .tagName)"
+
+          if [ "${current}" = "${latest}" ]; then
+            echo "Already tracking Phoenix ${latest}."
+            exit 0
+          fi
+
+          title="Sync upstream Phoenix ${latest}"
+          existing="$(gh issue list --state open --search "${title} in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "${existing}" ]; then
+            echo "Existing sync issue #${existing}."
+            exit 0
+          fi
+
+          gh issue create \
+            --title "${title}" \
+            --body "Phoenix upstream has moved from \`${current}\` to \`${latest}\`. Audit the delta, rebuild AgentSeek Phoenix, verify OceanBase seekdb compatibility, and update \`UPSTREAM_VERSION\`."

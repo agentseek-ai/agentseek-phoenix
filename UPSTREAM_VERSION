@@ -1,0 +1,5 @@
+phoenix_upstream_repo=https://github.com/Arize-ai/phoenix
+phoenix_upstream_ref=pending-port-audit
+phoenix_base_image=ghcr.io/psiace/phoenix:mysql
+oceanbase_seekdb_image=quay.io/oceanbase/seekdb:latest
+agentseek_phoenix_channel=migration

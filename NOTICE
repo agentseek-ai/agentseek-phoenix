@@ -1,0 +1,12 @@
+AgentSeek Phoenix packages a Phoenix runtime for use with OceanBase seekdb.
+
+Phoenix is maintained upstream by Arize AI:
+
+  https://github.com/Arize-ai/phoenix
+
+The upstream Phoenix project is licensed under Elastic License 2.0 at the time
+this migration scaffold was created. Preserve upstream license notices when
+redistributing or modifying Phoenix-derived images.
+
+This repository is not the upstream Phoenix project. It is an AgentSeek
+distribution layer for local/private AI observability with OceanBase seekdb.
